@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MERCURY</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('mercury.png') no-repeat center center/cover;
+            backdrop-filter: brightness(0.4);
+        }
+
+        form {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 350px;
+            width: 90%;
+        }
+
+        input,
+        button {
+            width: 100%;
+            margin: 6px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        button {
+            background: #ff9800;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e68a00;
+        }
+
+        .popup {
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            color: #ffcc00;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Solar Quiz</h1>
+    <form id="quizForm">
+        <label>👤 Введите ваш класс:</label>
+        <input type="text" name="user" placeholder="Ваш класс" required>
+        <input type="hidden" name="planet" value="mercury">
+        <p>1️⃣ Какая планета находится ближе всего к Солнцу?</p><input type="text" name="q1" required>
+        <p>2️⃣ Сколько длится один год на этой планете (в земных днях)?</p><input type="text" name="q2" required>
+        <p>3️⃣ Почему на ней самые большие перепады температуры?</p><input type="text" name="q3" required>
+        <button type="submit">Отправить 🚀</button>
+    </form>
+    <div class="popup" id="popup">✅ Планета добавлена!</div>
+    <script>
+        const scriptURL = "https://script.google.com/macros/s/AKfycbzY9ZMx6GhtSlC8V_N_3CcR1mynuqChUfnIFKXKUgsEqL_bbqXbpYvmNde1Zgh7iFigWA/exec";
+        document.getElementById("quizForm").addEventListener("submit", async (e) => {
+            e.preventDefault(); const f = new FormData(e.target); const p = new URLSearchParams(f);
+            const r = await fetch(scriptURL, { method: "POST", body: p }); const j = await r.json();
+            if (j.score >= 2) {
+                localStorage.setItem("mercury_collected", "true");
+                popup.style.display = "block"; setTimeout(() => popup.style.display = "none", 2500);
+            }
+            else alert(`❌ Правильно ${ j.score } из 3. Попробуйте снова!`);
+        });
+    </script>
+</body>
+
+</html>
